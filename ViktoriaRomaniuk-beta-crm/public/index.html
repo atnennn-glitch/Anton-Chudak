@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#101113">
   <title>Viktoria Romaniuk — бета CRM</title>
   <meta name="description" content="Бета CRM Viktoria Romaniuk. Демонстрація розділів, воронок, реєстрацій і продажів.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-CdjaRxM56raT2NxjmVaWxshlQ3ChdDJMSAVnlvMvEmI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-pbJe0oPX+mQ/2Uj/EvhihGmlOhiyJezw2TNbd18CGew='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <link rel="icon" href="data:,">
 <style>
 :root{color-scheme:dark;--bg:#101113;--side:#111214;--panel:#181a1d;--inner:#1b1d20;--line:#2a2d31;--text:#f4f5f2;--muted:#a1a5ad;--dim:#858b94;--lime:#c9fa65;--lime-deep:#a4d844;--lime-soft:#27331e;--blue:#8eafff;--purple:#c2a4fc;--orange:#ffb77b;--red:#ff9995;--radius:14px;font:16px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -401,8 +401,7 @@ const reviewHosts = {'':'Не вказано',manager_1:'Менеджер 1',vik
 const kindNames = {lead:'Лід',booking:'Автобронь',student:'Учень',upsell:'Апсейл'};
 const nav = [
   ['', [['home','Огляд','home'],['analytics','Аналітика','list'],['sales','Продажі','sale']]],
-  ['Ліди', [['leads','Усі заявки','list'],['telegram','Telegram','telegram'],['instagram','Instagram','instagram'],['ai-direct','AI Direct Manager','instagram'],['mini','Покупці мінікурсів','students'],['booking','Автоброні','booking'],['smart','Контакти Smart Sender','users']]],
-  ['Пайплайни', [['managers','Менеджери','users'],['owners','Власники','owners'],['solo','Соло','solo']]],
+  ['Ліди', [['leads','Усі заявки','list'],['telegram','Telegram','telegram'],['instagram','Instagram','instagram'],['mini','Покупці мінікурсів','students'],['booking','Автоброні','booking'],['smart','Контакти Smart Sender','users']]],
   ['Робота з клієнтами', [['students','Учні','students'],['payments','Надходження','wallet'],['upsell','Апсейл','upsell'],['topup','Доплати','wallet']]],
   ['', [['settings','Інтеграції','settings']]]
 ];
@@ -586,26 +585,10 @@ function render() {
   document.title = navNames[page]+' · Viktoria Romaniuk — бета';
   const issue = loadError && !demoMode ? '<div class="notice error" role="alert">'+esc(loadError)+button(authRequired?'Увійти':'Повторити',authRequired?'sign-in':'reload',{style:'ghost'})+'</div>' : '';
   const loading = !loaded && !demoMode ? '<p class="notice" role="status">Завантажуємо робочі дані…</p>' : '';
-  const current = page==='home'?dashboard():page==='analytics'?funnelPage():page==='settings'?settings():page==='mini'?miniPage():page==='sales'?salesPage():page==='smart'?smartPage():page==='ai-direct'?aiDirectPage():listPage();
+  const current = page==='home'?dashboard():page==='analytics'?funnelPage():page==='settings'?settings():page==='mini'?miniPage():page==='sales'?salesPage():page==='smart'?smartPage():listPage();
   content.innerHTML = '<div class="beta-notice"><b>Viktoria Romaniuk · бета</b><span>Інтеграції від’єднані · події можна додати для демонстрації</span></div>'+issue+loading+current;
   updateCount();
 }
-let aiDirectRows=[], aiDirectError='', aiDirectPending;
-function aiDirectPage() {
-  const columns = ['Тиждень','Написали в Direct','Агент написав','Отримали відео','Кодові слова',
-    'Кваліфіковано','Власники','Керівники відділу продажу','Менеджери','Соло','Інше',
-    'Записано на розбір чи дзвінок','Питання доступу','Передано менеджеру'];
-  const direct = data().deals.filter(row=>row.source==='instagram');
-  return head('AI Direct Manager','Кодові слова, кваліфікація, запис на дзвінок і передача менеджеру.')+
-    '<div class="stats secondary-stats">'+metric('Звернення в Direct',numbers.format(direct.length),'','instagram')+
-    metric('Кваліфіковано',numbers.format(direct.filter(row=>row.stage!=='new'&&row.stage!=='lost').length),'','users','purple')+
-    metric('Записано на дзвінок',numbers.format(direct.filter(row=>row.stage==='meeting').length),'','booking','green')+'</div>'+
-    panel('Звіт по тижнях','Інтеграція AI Direct від’єднана. Звітів поки немає.',table(columns,[]))+
-    empty('Немає звітів AI Direct','Розділ підготовлено для показу структури та можливостей.');
-}
-function loadAiDirect() { return Promise.resolve(); }
-
-
 function statsFor(key) {
   const deals = data().deals;
   const imported = reportSheetPayments().filter(p=>p.date.startsWith(key));
@@ -788,9 +771,6 @@ const definitions = {
   telegram:['Ліди з Telegram','Заявки, контактні дані та етапи комунікації.','Додати лід'],
   instagram:['Ліди з Instagram','Заявки, контактні дані та етапи комунікації.','Додати лід'],
   booking:['Автоброні','Резерви за напрямами «Менеджери» та «Соло».','Додати автобронь'],
-  managers:['Менеджери','Ведіть заявки від першого контакту до оплати.','Додати угоду'],
-  owners:['Власники','Угоди з власниками, пакети та оплати.','Додати власника'],
-  solo:['Соло','Угоди й автоброні напряму «Соло».','Додати угоду'],
   students:['Учні','Терміни навчання, статуси і залишки до сплати.','Додати учня'],
   payments:['Надходження','Фактичні платежі та їх зв’язок з угодами.','Додати надходження'],
   upsell:['Апсейл','Додаткові пропозиції та платежі за ними.','Додати апсейл'],
@@ -1855,7 +1835,6 @@ function settings() {
     ['Google Таблиці','Контакти, покупки, рекламні звіти та доступи учнів.'],
     ['ApiX-Drive / Webhooks','Ліди, автоброні та події оплат.'],
     ['WayForPay','Оплати та доплати за курси.'],
-    ['AI Direct Manager','Кваліфікація звернень і тижневі звіти.'],
     ['База даних','Спільне зберігання та синхронізація між пристроями.'],
   ];
   return head('Інтеграції','Viktoria Romaniuk — бета. Усі зовнішні підключення від’єднані.')+
@@ -2602,7 +2581,6 @@ function go(next) {
   if (page==='analytics') void loadFunnel(funnelMonth);
   if (page==='home') void loadAds(month);
   if(page==='sales')void loadMini();
-  if(page==='ai-direct')void loadAiDirect();
   if(['home','smart','analytics','sales','leads','booking','students','mini','solo','owners','managers','telegram','instagram','upsell','topup'].includes(page))void loadSmart();
   window.scrollTo(0,0);
 }
@@ -2660,7 +2638,6 @@ document.addEventListener('click',async event=>{
     }
   }
   if(action==='merge-sale-contact')confirmSaleClient(target.closest('form[data-form="sale"]'));
-  if(action==='refresh-ai-direct')await loadAiDirect();
   if(action==='refresh-mini')await loadMini();
   if(action==='refresh-smart')await loadSmart();
   if(action==='inspect-smart-contact'){
@@ -2873,7 +2850,6 @@ dialog.addEventListener('submit',async event=>{
       void loadMini();
       void loadSmart();
       if(page==='analytics') void loadFunnel(funnelMonth);
-      if(page==='ai-direct') void loadAiDirect();
       if(page==='home') void loadAds(month);
       notify('Вхід виконано');
       return;
@@ -3028,7 +3004,6 @@ await loadWorkspace();
 void loadMini();
 void loadSmart();
 if (page==='analytics') void loadFunnel(funnelMonth);
-if (page==='ai-direct') void loadAiDirect();
 if (page==='home') void loadAds(month);
 
 </script>
