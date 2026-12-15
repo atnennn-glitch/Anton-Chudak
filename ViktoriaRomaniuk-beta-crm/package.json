@@ -1,0 +1,12 @@
+{
+  "name": "viktoria-romaniuk-beta-crm",
+  "version": "1.0.0-beta.1",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node --check public/app.js && node --check public/beta-data.js && node --check public/contact-matching.js && node --check preview.mjs",
+    "start": "node preview.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
