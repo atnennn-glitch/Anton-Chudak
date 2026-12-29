@@ -55,6 +55,9 @@ h1{font-size:clamp(54px,8.2vw,112px);line-height:.94}
 .pages img{width:100%;aspect-ratio:1280/680;object-fit:cover;border-radius:16px;margin-bottom:16px;transition:opacity .15s}
 .pages h3{text-decoration:underline;text-decoration-color:#aaa;text-underline-offset:4px;text-decoration-thickness:1px}
 .pages p{color:var(--muted);font-size:16px;margin-top:2px}
+.cases img{aspect-ratio:16/9;border:1px solid var(--line)}
+.cases h3{font-size:22px}
+.cases p{max-width:36em;margin-top:6px}
 
 .tools{display:grid;grid-template-columns:1.7fr 1fr;gap:56px;align-items:start}
 .tools .rows{margin-top:28px}
